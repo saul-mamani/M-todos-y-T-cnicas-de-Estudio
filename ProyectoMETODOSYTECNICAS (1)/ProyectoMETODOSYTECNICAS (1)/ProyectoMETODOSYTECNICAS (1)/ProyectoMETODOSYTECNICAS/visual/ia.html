@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EstudIA - Chatbot de Técnicas de Estudio</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"> 
+    
+    <style>
+        /* ----------------------------------------------------- */
+        /* 0. Definición de Variables (Paleta de Colores CONSISTENTE) */
+        /* ----------------------------------------------------- */
+        :root {
+            /* Colores primarios del tema (IDÉNTICOS a la versión anterior) */
+            --color-orange: #FF7043; /* Naranja Vibrante */
+            --color-green: #4CAF50; /* Verde Fresco */
+            --color-blue-dark: #0288D1; /* Azul Profundo (para títulos y bordes) */
+            --color-footer-blue: #1e70c4; /* Azul Fuerte (para el footer) */
+            --color-yellow: #FFC107; /* Amarillo Sol (para resaltos y bordes de header) */
+            --color-text-dark: #333;
+            --color-text-light: #fff;
+            --color-accent-yellow-base: #fce899; /* Base de botón NAV */
+            --color-accent-yellow-active: #ffd640; /* Hover de botón NAV */
+            --color-green-shadow: #1e4d1b; /* Sombra de botón NAV */
+            --color-chat-bg: #B3E5FC; /* Celeste claro (Fondo de burbuja del bot) */
+        }
+
+        /* ----------------------------------------------------- */
+        /* 1. Estilos Globales y Solución Sticky Footer */
+        /* ----------------------------------------------------- */
+        body {
+            /* Solución Sticky Footer */
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            
+            /* Fondo de la página - URL de la imagen */
+            background-image: url('https://i.postimg.cc/Xvr494Dj/imagen-2025-10-29-141751187.png');
+            background-size: cover; 
+            background-repeat: no-repeat; 
+            background-position: center center; 
+            background-attachment: fixed;
+            
+            font-family: 'Comic Sans MS', 'Arial', sans-serif; 
+            margin: 0;
+            padding: 0;
+            color: var(--color-text-dark);
+            line-height: 1.6;
+        }
+
+        main.chatbot-container {
+            /* Mantiene el flex-grow para empujar el footer */
+            flex-grow: 1;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 40px 10px;
+        }
+
+        h1, h2 {
+            /* Consistencia en la sombra de los títulos */
+            text-shadow: 2px 2px 0px rgba(255, 255, 255, 0.7), 3px 3px 0px var(--color-blue-dark); 
+        }
+
+        /* ----------------------------------------------------- */
+        /* 2. Estilos de Encabezado (Entrada al Parque) */
+        /* ----------------------------------------------------- */
+        .entrada-parque {
+            background-image: url('https://i.postimg.cc/mgBr1P9z/imagen-2025-10-29-144242725.png');
+            background-size: cover;
+            background-position: center center;
+            padding: 80px 20px;
+            text-align: center;
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.4);
+            border-bottom: 5px solid var(--color-yellow); /* Usa la variable */
+            position: relative;
+            overflow: hidden; 
+        }
+
+        .titulo-principal-header {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px; 
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .titulo-principal-header h1 {
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+            font-size: 4.5em; 
+            color: var(--color-yellow);
+            /* Sombra 3D consistente */
+            text-shadow: 
+                -3px -3px 0px var(--color-blue-dark), 
+                3px 3px 0px var(--color-blue-dark),
+                6px 6px 0px rgba(0, 0, 0, 0.4);
+            margin-bottom: 10px;
+            line-height: 1.1;
+        }
+
+        .titulo-principal-header p {
+            font-family: 'Arial', sans-serif;
+            font-size: 1.6em; 
+            color: white; 
+            /* Sombra de contraste consistente */
+            text-shadow: 2px 2px 0px var(--color-orange), -1px -1px 0px #000; 
+            margin-top: 10px;
+        }
+
+        /* ----------------------------------------------------- */
+        /* 3. Estilos de Navegación (Mapa del Parque) */
+        /* ----------------------------------------------------- */
+        .mapa-parque {
+            background-color: var(--color-green); /* Fondo Verde Consistente */
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+            padding: 10px 0;
+            /* Mantener la barra en la parte superior como en las otras páginas */
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .mapa-parque ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .nav-toggle { display: none; }
+
+        .mapa-parque li {
+            margin: 0 8px;
+        }
+
+        .mapa-parque a {
+            /* Estilos de botón de navegación consistentes */
+            display: flex; 
+            align-items: center;
+            justify-content: center;
+            padding: 10px 20px;
+            color: var(--color-text-dark);
+            text-decoration: none;
+            font-weight: 700;
+            border-radius: 50px; 
+            border: 2px solid var(--color-blue-dark); /* Borde azul oscuro consistente */
+            background-color: var(--color-accent-yellow-base); 
+            transition: all 0.3s ease;
+            box-shadow: 0 3px var(--color-green-shadow); /* Sombra de profundidad verde/oscura */
+        }
+        
+        .mapa-parque a .nav-icono {
+            margin-right: 8px;
+            font-size: 1.1em;
+        }
+        
+        /* Botón Activo/Hover */
+        .mapa-parque a:hover, .mapa-parque li.activo a {
+            background-color: var(--color-accent-yellow-active); 
+            border-color: var(--color-blue-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 5px var(--color-green-shadow);
+        }
+
+        /* ----------------------------------------------------- */
+        /* 4. Estilos de Contenido Principal (Chatbot) */
+        /* ----------------------------------------------------- */
+        .chat-widget {
+            background-color: var(--color-text-light);
+            border-radius: 25px;
+            /* Borde consistente con el tema */
+            border: 5px solid var(--color-blue-dark); 
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            width: 100%;
+            max-width: 800px;
+            height: 75vh;
+            min-height: 500px;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .chat-header {
+            background-color: var(--color-blue-dark);
+            color: var(--color-text-light);
+            padding: 18px;
+            text-align: center;
+            font-size: 1.6em;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            /* Borde Naranja Consistente */
+            border-bottom: 5px solid var(--color-orange); 
+        }
+
+        .chat-header i {
+            margin-right: 15px;
+            font-size: 1.5em;
+            /* Ícono amarillo Consistente */
+            color: var(--color-accent-yellow-active); 
+        }
+
+        /* Área de Mensajes */
+        #chat-messages {
+            flex-grow: 1;
+            padding: 20px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            scroll-behavior: smooth;
+        }
+        
+        .message-bubble {
+            max-width: 85%;
+            padding: 15px 20px;
+            border-radius: 20px;
+            word-wrap: break-word;
+            line-height: 1.6;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .user-message {
+            align-self: flex-end;
+            background-color: var(--color-green); /* Verde Consistente */
+            color: var(--color-text-light);
+            border-bottom-right-radius: 5px;
+        }
+
+        .bot-message {
+            align-self: flex-start;
+            background-color: var(--color-chat-bg); /* Celeste Consistente */
+            color: var(--color-text-dark);
+            border: 1px solid var(--color-blue-dark); /* Borde sutil azul oscuro */
+            border-bottom-left-radius: 5px;
+        }
+
+        .bot-message strong {
+            color: var(--color-blue-dark);
+        }
+
+        /* Input y Botón de Envío */
+        .chat-input-area {
+            display: flex;
+            padding: 15px;
+            border-top: 3px solid var(--color-orange);
+            background-color: #F8F8F8;
+        }
+
+        #user-input {
+            flex-grow: 1;
+            padding: 15px 25px;
+            border: 2px solid var(--color-blue-dark);
+            border-radius: 30px;
+            font-size: 1.1em;
+            outline: none;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        #user-input:focus {
+            border-color: var(--color-orange);
+            box-shadow: 0 0 0 4px rgba(255, 112, 67, 0.2);
+        }
+
+        #send-button {
+            background-color: var(--color-orange);
+            color: var(--color-text-light);
+            border: none;
+            padding: 12px;
+            margin-left: 10px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.1s;
+            width: 55px;
+            height: 55px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5em;
+            /* Sombra 3D Naranja Consistente */
+            box-shadow: 0 4px #c95632; 
+        }
+
+        #send-button:hover {
+            background-color: #ff9d79;
+            transform: translateY(-1px);
+            box-shadow: 0 5px #c95632;
+        }
+        
+        #send-button:active {
+            transform: translateY(2px);
+            box-shadow: 0 2px #c95632;
+        }
+
+        /* Loading Spinner */
+        /* (Se mantienen los estilos del spinner) */
+        .loading-dot {
+            height: 10px; width: 10px; margin: 0 3px; 
+            background-color: var(--color-blue-dark); border-radius: 50%;
+            display: inline-block; animation: bounce 1.4s infinite ease-in-out both;
+        }
+        .loading-dot:nth-child(1) { animation-delay: -0.32s; }
+        .loading-dot:nth-child(2) { animation-delay: -0.16s; }
+        .loading-dot:nth-child(3) { animation-delay: 0s; }
+        @keyframes bounce {
+            0%, 80%, 100% { transform: scale(0); }
+            40% { transform: scale(1.0); }
+        }
+
+        /* ----------------------------------------------------- */
+        /* 5. Estilos de Pie de Página (Salida del Parque) */
+        /* ----------------------------------------------------- */
+        .salida-parque {
+            /* Estilos Consistentes */
+            width: 100%; 
+            box-sizing: border-box;
+            padding: 40px 0; /* Aumentado para consistencia y espacio */
+            background-color: var(--color-footer-blue); 
+            
+            color: var(--color-text-dark); 
+            text-align: center;
+            font-size: 1.2em; 
+            font-weight: normal; 
+            font-style: normal; 
+            
+            margin-top: 0;
+            border-top: 5px solid var(--color-orange);
+        }
+
+        .iconos-sociales span {
+            margin: 0 10px;
+            font-size: 1.4em;
+            cursor: pointer;
+        }
+
+        /* ----------------------------------------------------- */
+        /* 6. Media Queries (Responsividad) */
+        /* ----------------------------------------------------- */
+        @media (max-width: 768px) {
+            .mapa-parque ul {
+                flex-direction: column;
+                align-items: center;
+            }
+            .mapa-parque li {
+                margin: 5px 0;
+            }
+            .chat-widget {
+                height: 85vh;
+                max-width: 100%;
+                margin: 0 5px;
+            }
+            main.chatbot-container {
+                padding: 15px 0;
+            }
+            .titulo-principal-header h1 {
+                font-size: 2.5em; /* Ajuste para que se vea mejor en móvil */
+            }
+            /* Mobile nav: use the same compact square button used in the other pages */
+            .nav-toggle {
+                display: inline-flex;
+                position: absolute;
+                left: 12px;
+                top: 8px;
+                background: var(--color-yellow);
+                color: var(--color-blue-dark);
+                border: none;
+                width: 44px;
+                height: 44px;
+                border-radius: 10px;
+                align-items: center;
+                justify-content: center;
+                cursor: pointer;
+                margin: 0;
+                font-size: 1.05rem;
+                box-shadow: 0 8px 20px rgba(0,0,0,0.32);
+                transform: translateZ(0);
+                transition: transform 150ms ease, box-shadow 150ms ease;
+                z-index: 1200;
+            }
+            .nav-toggle:hover { transform: translateY(-2px) scale(1.02); box-shadow: 0 10px 24px rgba(0,0,0,0.4); }
+            .nav-toggle:focus { outline: 3px solid rgba(255,255,255,0.6); }
+            .mapa-parque ul { display: none; }
+            .mapa-parque .drawer {
+                display: block;
+                position: absolute;
+                top: calc(100% + 8px);
+                left: 12px;
+                width: min(92%, 360px);
+                max-width: 360px;
+                background: transparent;
+                border: none;
+                box-shadow: none;
+                border-radius: 12px;
+                z-index: 1110;
+                padding: 8px 0;
+                transform: translateY(-8px);
+                opacity: 0;
+                transition: transform 220ms cubic-bezier(.2,.9,.2,1), opacity 180ms ease;
+                overflow: hidden;
+            }
+            .mapa-parque.open .drawer { transform: translateY(0); opacity: 1; }
+            .nav-backdrop { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="entrada-parque">
+        <div class="titulo-principal-header">
+            <h1>MÉTODOS Y TÉCNICAS DE ESTUDIO</h1>
+            <p>¡Tu aventura de aprendizaje comienza aquí!</p>
+        </div>
+    </header>
+
+    <nav class="mapa-parque">
+        <div style="display:flex; align-items:center; justify-content:center; gap:8px;">
+            <button class="nav-toggle" aria-controls="main-menu" aria-expanded="false" aria-label="Abrir menú">
+                <i class="fas fa-bars" aria-hidden="true"></i>
+            </button>
+        </div>
+        <ul id="main-menu" class="drawer">
+            <li><a href="index.html"><span class="nav-icono"><i class="fas fa-home"></i></span> Inicio</a></li>
+            <li><a href="metodos.html"><span class="nav-icono"><i class="fas fa-magic"></i></span> Métodos</a></li>
+            <li><a href="tecnicas.html"><span class="nav-icono"><i class="fas fa-cogs"></i></span> Técnicas</a></li>
+            <li class="activo"><a href="estudia.html"><span class="nav-icono"><i class="fas fa-robot"></i></span> EstudIA</a></li>
+        </ul>
+        <div class="nav-backdrop" tabindex="-1" aria-hidden="true"></div>
+    </nav>
+
+    <main class="chatbot-container">
+        <div class="chat-widget">
+            <div class="chat-header">
+                <i class="fas fa-robot"></i> EstudIA - Asistente de Estudio
+            </div>
+            <div id="chat-messages">
+                <div class="message-bubble bot-message">
+                    <strong>¡Hola! Soy EstudIA.</strong> Estoy aquí para ayudarte con cualquier pregunta sobre métodos y técnicas de estudio. Pregúntame sobre la Técnica Feynman, cómo crear Mapas Mentales o la Repetición Espaciada. ¡Empecemos!
+                </div>
+            </div>
+            <div class="chat-input-area">
+                <input type="text" id="user-input" placeholder="Escribe tu pregunta sobre técnicas de estudio..." disabled>
+                <button id="send-button" disabled><i class="fas fa-paper-plane"></i></button>
+            </div>
+        </div>
+    </main>
+
+    <footer id="contacto" class="salida-parque">
+        <p>&copy; 2025 El Parque Intelectual. </p>
+        <div class="iconos-sociales">
+
+        </div>
+    </footer>
+
+    <script>
+        // Configuración de la API y constantes
+        const apiKey = "AIzaSyB2xMeaK1-C5LwwozdCtxXQqDv1jy5cRfw"; 
+        const modelName = "gemini-2.5-flash-preview-09-2025";
+        const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent?key=${apiKey}`;
+        
+        // El System Instruction para entrenar el modelo con la bibliografía deseada
+        const systemInstruction = {
+            parts: [{ text: "Actúa como EstudIA, un tutor experto en la bibliografía más reciente sobre métodos y técnicas de estudio (como Feynman, Pomodoro, Repetición Espaciada, Cornell, SQ3R, etc.). Tu objetivo es proporcionar información clara, concisa y basada en el conocimiento de forma amigable y útil. Responde siempre en español. Utiliza negritas para resaltar conceptos clave." }]
+        };
+
+        const chatMessages = document.getElementById('chat-messages');
+        const userInput = document.getElementById('user-input');
+        const sendButton = document.getElementById('send-button');
+
+        let isBotTyping = false;
+        
+        // Habilita la interfaz después de un breve retraso para la inicialización
+        document.addEventListener('DOMContentLoaded', () => {
+            userInput.disabled = false;
+            sendButton.disabled = false;
+        });
+
+        // Historial de Conversación para mantener el contexto
+        let chatHistory = [];
+
+        // Función para añadir una burbuja de mensaje al DOM
+        function appendMessage(text, sender, sources = []) {
+            const messageContainer = document.createElement('div');
+            messageContainer.classList.add('message-bubble');
+            messageContainer.classList.add(sender === 'user' ? 'user-message' : 'bot-message');
+            
+            // Reemplazar Markdown de negritas y saltos de línea
+            messageContainer.innerHTML = text.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>').replace(/\n/g, '<br>');
+            
+            if (sources.length > 0) {
+                const citationsDiv = document.createElement('div');
+                citationsDiv.classList.add('citations');
+                let sourceContent = 'Fuentes consultadas: ';
+                
+                // Mapear y mostrar solo las primeras 3 fuentes relevantes
+                sources.slice(0, 3).forEach((source, index) => {
+                    const title = source.title || 'Enlace';
+                    sourceContent += `<a href="${source.uri}" target="_blank" title="${title}">[${index + 1}]</a> `;
+                });
+                
+                citationsDiv.innerHTML = sourceContent;
+                messageContainer.appendChild(citationsDiv);
+            }
+
+            chatMessages.appendChild(messageContainer);
+            chatMessages.scrollTop = chatMessages.scrollHeight; // Auto-scroll
+        }
+        
+        // Muestra el indicador de "EstudIA está escribiendo..."
+        function showLoadingIndicator() {
+            const loadingBubble = document.createElement('div');
+            loadingBubble.id = 'loading-indicator';
+            loadingBubble.classList.add('message-bubble', 'bot-message');
+            loadingBubble.innerHTML = `
+                <div class="loading-dot"></div>
+                <div class="loading-dot"></div>
+                <div class="loading-dot"></div>
+            `;
+            chatMessages.appendChild(loadingBubble);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        // Oculta el indicador de carga
+        function hideLoadingIndicator() {
+            const loadingIndicator = document.getElementById('loading-indicator');
+            if (loadingIndicator) {
+                loadingIndicator.remove();
+            }
+        }
+
+        // Función principal para enviar el mensaje a Gemini con Backoff
+        async function sendMessage() {
+            if (isBotTyping) return;
+            const query = userInput.value.trim();
+            if (!query) return;
+
+            // 1. Mostrar mensaje del usuario y limpiar input
+            appendMessage(query, 'user');
+            userInput.value = '';
+            
+            // 2. Deshabilitar interfaz y mostrar carga
+            isBotTyping = true;
+            sendButton.disabled = true;
+            userInput.disabled = true;
+            showLoadingIndicator();
+            
+            // 3. Preparar el historial y payload
+            chatHistory.push({ role: "user", parts: [{ text: query }] });
+            
+            const payload = {
+                contents: chatHistory,
+                // Habilitar Google Search para obtener información actualizada
+                tools: [{ "google_search": {} }],
+                systemInstruction: systemInstruction,
+            };
+
+            let responseData;
+            let attempt = 0;
+            const maxRetries = 5;
+
+            // Implementación de Backoff Exponencial
+            while (attempt < maxRetries) {
+                try {
+                    const response = await fetch(apiUrl, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+
+                    if (response.status === 429 || response.status >= 500) {
+                        const delay = Math.pow(2, attempt) * 1000 + (Math.random() * 1000); 
+                        await new Promise(resolve => setTimeout(resolve, delay));
+                        attempt++;
+                        continue; 
+                    }
+
+                    if (!response.ok) {
+                        throw new Error(`Error HTTP: ${response.status}`);
+                    }
+
+                    responseData = await response.json();
+                    break; 
+
+                } catch (error) {
+                    console.error("Error al realizar la llamada a la API:", error);
+                    hideLoadingIndicator();
+                    appendMessage("Lo siento, hubo un error de conexión con EstudIA. Por favor, inténtalo de nuevo más tarde.", 'bot');
+                    
+                    if (attempt === maxRetries - 1) { 
+                        isBotTyping = false;
+                        sendButton.disabled = false;
+                        userInput.disabled = false;
+                        chatHistory.pop(); 
+                        return;
+                    }
+                    attempt++;
+                }
+            }
+
+            // 4. Procesar y mostrar la respuesta
+            hideLoadingIndicator();
+
+            try {
+                const candidate = responseData?.candidates?.[0];
+
+                if (candidate && candidate.content?.parts?.[0]?.text) {
+                    const text = candidate.content.parts[0].text;
+                    
+                    // Extraer grounding sources
+                    let sources = [];
+                    const groundingMetadata = candidate.groundingMetadata;
+                    if (groundingMetadata && groundingMetadata.groundingAttributions) {
+                        sources = groundingMetadata.groundingAttributions
+                            .map(attribution => ({
+                                uri: attribution.web?.uri,
+                                title: attribution.web?.title || 'Fuente web',
+                            }))
+                            .filter(source => source.uri && source.title);
+                    }
+                    
+                    // Actualizar historial y mostrar respuesta
+                    chatHistory.push({ role: "model", parts: [{ text: text }] }); 
+                    appendMessage(text, 'bot', sources);
+
+                } else {
+                    appendMessage("EstudIA no pudo generar una respuesta. Intenta reformular tu pregunta.", 'bot');
+                }
+            } catch (e) {
+                console.error("Error al procesar la respuesta de Gemini:", e);
+                appendMessage("Hubo un problema inesperado al interpretar la respuesta. Disculpa las molestias.", 'bot');
+            }
+
+            // 5. Restaurar interfaz
+            isBotTyping = false;
+            sendButton.disabled = false;
+            userInput.disabled = false;
+            userInput.focus();
+        }
+
+        // Manejadores de eventos
+        sendButton.addEventListener('click', sendMessage);
+        userInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                sendMessage();
+            }
+        });
+    </script>
+
+    <script>
+        // Drawer nav script (same as other pages)
+        (function(){
+            const nav = document.querySelector('.mapa-parque');
+            if(!nav) return;
+            const toggle = nav.querySelector('.nav-toggle');
+            const menu = nav.querySelector('#main-menu');
+            const backdrop = nav.querySelector('.nav-backdrop');
+
+            function setOpen(open){
+                nav.classList.toggle('open', open);
+                if(toggle) toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+                if(backdrop) backdrop.setAttribute('aria-hidden', open ? 'false' : 'true');
+            }
+
+            toggle && toggle.addEventListener('click', ()=>{
+                const isOpen = nav.classList.contains('open');
+                setOpen(!isOpen);
+                if(!isOpen){ const first = menu.querySelector('a'); first && first.focus(); }
+            });
+
+            backdrop && backdrop.addEventListener('click', ()=> setOpen(false));
+            document.addEventListener('click', (e)=>{ if(!nav.classList.contains('open')) return; if(!nav.contains(e.target)) setOpen(false); });
+            document.addEventListener('keydown', (e)=>{ if(e.key === 'Escape') setOpen(false); });
+            menu && menu.addEventListener('click', (e)=>{ const target = e.target.closest('a'); if(!target) return; if(window.innerWidth <= 768) setOpen(false); });
+        })();
+    </script>
+
+</body>
+</html>

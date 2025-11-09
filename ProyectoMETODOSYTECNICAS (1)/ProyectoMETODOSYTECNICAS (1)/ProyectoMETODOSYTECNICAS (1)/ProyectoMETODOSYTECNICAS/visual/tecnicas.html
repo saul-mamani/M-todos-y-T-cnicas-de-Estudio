@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Técnicas de Estudio - El Parque Intelectual</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"> 
+    
+    <style>
+        /* ----------------------------------------------------- */
+        /* 0. Definición de Variables (Paleta de Colores Armonizada) */
+        /* ----------------------------------------------------- */
+        :root {
+            /* Colores Base del Parque (Inicio) */
+            --color-orange: #FF7043; /* Acentos, Bordes de Tarjetas */
+            --color-green: #4CAF50; /* Fondo de Nav */
+            --color-blue-dark: #0288D1; /* Títulos, Bordes */
+            --color-yellow: #FFC107; /* Sombras, Acentos */
+            --color-footer-blue: #1e70c4; /* Footer */
+            
+            --color-text-dark: #333;
+            --color-text-light: #fff;
+            --color-accent-yellow-base: #fce899;
+            --color-accent-yellow-active: #ffd640;
+            --color-green-shadow: #1e4d1b;
+
+            /* Colores Específicos para las Cajas de TÉCNICAS (Armonizados) */
+            --color-caja-concepto: #E8F5E9; /* Verde claro (Ideas Clave) */
+            --color-caja-pasos: #FFF3E0; /* Crema/Naranja muy claro (Procedimiento) */
+            --color-caja-herramientas: #E3F2FD; /* Azul muy claro (Digital) */
+            --color-caja-audiovisual: #FBEFF3; /* Rosa/Lavanda claro (Multimedia) */
+            
+            --sombra-suave: 5px 5px 0px var(--color-yellow), 8px 8px 0px rgba(0, 0, 0, 0.1);
+            --sombra-activa: 8px 8px 0px var(--color-yellow), 12px 12px 0px rgba(0, 0, 0, 0.15);
+        }
+
+        /* ----------------------------------------------------- */
+        /* 1. Estilos Globales y Solución Sticky Footer */
+        /* ----------------------------------------------------- */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            /* Solución Sticky Footer */
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            
+            /* Fondo de la página */
+            background-image: url('https://i.postimg.cc/Xvr494Dj/imagen-2025-10-29-141751187.png');
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-position: center center;
+            background-attachment: fixed;
+            
+            font-family: 'Comic Sans MS', 'Arial', sans-serif; 
+            color: var(--color-text-dark);
+            line-height: 1.6;
+        }
+
+        .atracciones {
+            flex-grow: 1;
+            padding: 20px;
+            max-width: 1200px;
+            margin: 40px auto;
+        }
+        
+        a {
+            text-decoration: none;
+            color: var(--color-blue-dark);
+            transition: color 0.3s;
+        }
+
+        a:hover {
+            color: var(--color-orange);
+        }
+
+        /* Decoración de Texto General (Mantenida) */
+        h1, h2 {
+            text-shadow: 2px 2px 0px rgba(255, 255, 255, 0.7), 3px 3px 0px var(--color-blue-dark);
+        }
+
+        /* ----------------------------------------------------- */
+        /* 2. Estilos del Encabezado (Banner) */
+        /* ----------------------------------------------------- */
+        .entrada-parque {
+            background-image: url('https://i.postimg.cc/mgBr1P9z/imagen-2025-10-29-144242725.png');
+            background-size: cover;
+            background-position: center center;
+            padding: 80px 20px;
+            text-align: center;
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.4);
+            border-bottom: 5px solid var(--color-yellow); 
+            position: relative;
+        }
+
+        .titulo-principal-header {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px; 
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .titulo-principal-header h1 {
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+            font-size: 4.5em;
+            color: var(--color-yellow);
+            text-shadow: 
+                -3px -3px 0px var(--color-blue-dark), 
+                3px 3px 0px var(--color-blue-dark),
+                6px 6px 0px rgba(0, 0, 0, 0.4);
+            margin-bottom: 10px;
+            line-height: 1.1;
+        }
+
+        .titulo-principal-header p {
+            font-family: 'Arial', sans-serif;
+            font-size: 1.6em;
+            color: white;
+            text-shadow: 2px 2px 0px var(--color-orange), -1px -1px 0px #000;
+            margin-top: 10px;
+        }
+
+        /* ----------------------------------------------------- */
+        /* 3. Estilos de Navegación (Barra Verde con Botones) */
+        /* ----------------------------------------------------- */
+        .mapa-parque {
+            background-color: var(--color-green);
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+            padding: 10px 0;
+            position: sticky; /* Hacemos la nav sticky */
+            top: 0;
+            z-index: 1000;
+        }
+
+        .mapa-parque ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .nav-toggle { display: none; }
+
+        .mapa-parque li {
+            margin: 0 8px;
+        }
+
+        .mapa-parque a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px 20px;
+            color: var(--color-text-dark);
+            text-decoration: none;
+            font-weight: 700;
+            border-radius: 50px; 
+            border: 2px solid var(--color-blue-dark);
+            background-color: var(--color-accent-yellow-base); 
+            transition: all 0.3s ease;
+            box-shadow: 0 3px var(--color-green-shadow);
+        }
+        
+        .mapa-parque a .nav-icono {
+            margin-right: 8px;
+            font-size: 1.1em;
+        }
+        
+        .mapa-parque a:hover, .mapa-parque li.activo a {
+            background-color: var(--color-accent-yellow-active);
+            border-color: var(--color-blue-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 5px var(--color-green-shadow);
+        }
+
+        /* ----------------------------------------------------- */
+        /* 4. Estilos de CONTENIDO PRINCIPAL: TÉCNICAS */
+        /* ----------------------------------------------------- */
+        .tecnica-individual {
+            background-color: white;
+            padding: 30px;
+            border-radius: 20px;
+            margin-bottom: 60px;
+            position: relative;
+            z-index: 1; 
+            /* Estilo Comico/Parque */
+            border: 4px dashed var(--color-orange);
+            box-shadow: var(--sombra-suave);
+        }
+
+        .tecnica-individual::after {
+            /* Diseño de fondo de parque/diversión */
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: linear-gradient(45deg, #B3E5FC 25%, transparent 25%), linear-gradient(-45deg, #B3E5FC 25%, transparent 25%), linear-gradient(45deg, transparent 75%, #B3E5FC 75%), linear-gradient(-45deg, transparent 75%, #B3E5FC 75%);
+            background-size: 40px 40px;
+            opacity: 0.1;
+            z-index: 0;
+        }
+
+        .tecnica-individual h2 {
+            color: var(--color-blue-dark);
+            font-size: 2.4em;
+            margin-bottom: 25px;
+            text-align: center;
+            border-bottom: 5px double var(--color-yellow); /* Separador de diversión */
+            padding-bottom: 10px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Contenedor Flex: Separa info de lo visual */
+        .tarjeta-tecnica-contenedor {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .tecnica-info-columna, .tecnica-visual-columna {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        /* Estilos de Cajas de Contenido Específico */
+        .caja-info {
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            border: 2px solid var(--color-orange);
+            box-shadow: 4px 4px 0px var(--color-blue-dark);
+        }
+
+        .caja-info h3 {
+            font-size: 1.6em;
+            margin-bottom: 10px;
+            color: var(--color-orange);
+            border-bottom: 2px dashed var(--color-yellow);
+            padding-bottom: 5px;
+        }
+
+        .caja-info ul {
+            list-style-type: none;
+            padding-left: 0;
+        }
+
+        .caja-info li {
+            margin-bottom: 10px;
+            padding-left: 25px;
+            position: relative;
+        }
+        
+        /* Icono de lista personalizado */
+        .caja-info li::before {
+            content: "\f00c"; /* Icono de check */
+            font-family: 'Font Awesome 5 Free';
+            font-weight: 900;
+            color: var(--color-green);
+            position: absolute;
+            left: 0;
+            top: 0;
+        }
+
+        /* Colores de fondo específicos para cada caja */
+        .caja-concepto {
+            background-color: var(--color-caja-concepto);
+        }
+
+        .caja-pasos {
+            background-color: var(--color-caja-pasos);
+        }
+        
+        .caja-herramientas {
+            background-color: var(--color-caja-herramientas);
+        }
+
+        .caja-audiovisual {
+            background-color: var(--color-caja-audiovisual);
+        }
+
+        /* Estilo de la Columna Visual (Imagen o Video) */
+        .tecnica-visual-columna {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 250px;
+        }
+
+        .tecnica-imagen {
+            max-width: 100%;
+            height: auto;
+            border-radius: 10px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+            border: 5px solid var(--color-yellow);
+        }
+
+        .video-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+            width: 100%;
+        }
+
+        .video-item {
+            flex: 1;
+            min-width: 250px;
+            max-width: 400px;
+            background-color: #eee;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            padding: 15px;
+            text-align: center;
+        }
+
+        .video-placeholder {
+            display: block;
+            background-color: var(--color-blue-dark);
+            color: var(--color-text-light);
+            padding: 50px 20px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 1.1em;
+            text-shadow: 1px 1px 0px #000;
+        }
+
+
+        /* ----------------------------------------------------- */
+        /* 5. Herramientas Online (Botones) - ESTILOS MEJORADOS */
+        /* ----------------------------------------------------- */
+
+        .herramientas-online {
+            background-color: var(--color-caja-herramientas);
+            padding: 20px;
+            border-radius: 15px;
+            border: 2px solid var(--color-blue-dark);
+            margin-top: 30px;
+            box-shadow: 3px 3px 0px var(--color-orange);
+            position: relative;
+            z-index: 1;
+        }
+
+        .herramientas-online h3 {
+            color: var(--color-blue-dark);
+            font-size: 1.4em;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .herramientas-iconos {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+        }
+
+        /* --- ESTILOS MEJORADOS PARA EL BOTÓN Y CLIC ARREGLADO (EFECTO HUNDO) --- */
+        /* Herramientas: icon-only, sin fondo ni cuadro
+           Los anchors mantienen href/target; los iconos se colorean inline para mayor control */
+        .herramienta-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 6px; /* compact */
+            border-radius: 6px;
+            border: none;
+            background: transparent; /* quitar fondo anaranjado */
+            color: inherit;
+            box-shadow: none;
+            text-transform: none;
+        }
+
+        .herramienta-link:hover {
+            transform: translateY(-2px);
+            background-color: rgba(0,0,0,0.04); /* leve resaltado */
+        }
+
+        .herramienta-link:active {
+            transform: translateY(0);
+        }
+
+        .herramienta-link i {
+            margin: 0;
+            font-size: 1.6em; /* iconos más visibles */
+            line-height: 1;
+            display: block;
+            transition: transform 180ms ease, filter 180ms ease, text-shadow 180ms ease;
+            text-shadow: 0 2px 6px rgba(0,0,0,0.12);
+        }
+
+        /* nuevo: estilos para favicons de herramientas */
+        .herramienta-link img.herramienta-icono {
+            width: 36px;
+            height: 36px;
+            object-fit: contain;
+            border-radius: 6px;
+            display: block;
+            transition: transform 180ms ease, filter 180ms ease;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+        }
+        .herramienta-link:hover img.herramienta-icono,
+        .herramienta-link:focus img.herramienta-icono {
+            transform: scale(1.18) translateY(-2px);
+            filter: drop-shadow(0 8px 12px rgba(0,0,0,0.12));
+        }
+
+        /* ----------------------------------------------------- */
+        /* 6. Estilos del Footer */
+        /* ----------------------------------------------------- */
+        .salida-parque {
+            background-color: var(--color-footer-blue);
+            color: var(--color-text-light);
+            padding: 20px;
+            text-align: center;
+            font-size: 1.2em;
+            box-shadow: 0 -5px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .salida-parque p {
+            font-weight: 700;
+            text-shadow: 1px 1px 0px var(--color-blue-dark);
+            margin-bottom: 10px;
+        }
+
+        .iconos-sociales a {
+            color: var(--color-text-light);
+            font-size: 1.5em;
+            margin: 0 10px;
+            transition: color 0.3s;
+        }
+
+        .iconos-sociales a:hover {
+            color: var(--color-orange);
+        }
+
+        /* ----------------------------------------------------- */
+        /* 7. Media Queries (Diseño Responsivo) */
+        /* ----------------------------------------------------- */
+        @media (max-width: 900px) {
+            .titulo-principal-header h1 {
+                font-size: 3.5em;
+            }
+            .tecnica-individual h2 {
+                font-size: 2em;
+            }
+            .tarjeta-tecnica-contenedor {
+                flex-direction: column;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .mapa-parque a {
+                padding: 8px 15px;
+                font-size: 0.9em;
+            }
+            .titulo-principal-header h1 {
+                font-size: 2.5em;
+            }
+            .titulo-principal-header p {
+                font-size: 1.2em;
+            }
+            .tecnica-individual {
+                padding: 20px;
+            }
+            .tecnica-individual h2 {
+                font-size: 1.8em;
+            }
+            .herramienta-link {
+                padding: 10px 18px;
+                font-size: 0.9em;
+            }
+            /* Mobile nav: hamburger + compact panel below the bar */
+            .nav-toggle {
+                display: inline-flex;
+                position: absolute;
+                left: 12px;
+                top: 8px;
+                background: var(--color-yellow);
+                color: var(--color-blue-dark);
+                border: none;
+                width: 44px;
+                height: 44px;
+                border-radius: 10px;
+                align-items: center;
+                justify-content: center;
+                cursor: pointer;
+                margin: 0;
+                font-size: 1.05rem;
+                box-shadow: 0 8px 20px rgba(0,0,0,0.32);
+                z-index: 1200;
+            }
+            .mapa-parque ul { display: none; }
+            .mapa-parque .drawer {
+                display: block;
+                position: absolute;
+                top: calc(100% + 8px);
+                left: 12px;
+                width: min(92%, 360px);
+                max-width: 360px;
+                background: transparent;
+                border: none;
+                box-shadow: none;
+                border-radius: 12px;
+                z-index: 1110;
+                padding: 8px 0;
+                transform: translateY(-8px);
+                opacity: 0;
+                transition: transform 220ms cubic-bezier(.2,.9,.2,1), opacity 180ms ease;
+                overflow: hidden;
+            }
+            .mapa-parque.open .drawer { transform: translateY(0); opacity: 1; }
+            .nav-backdrop { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="entrada-parque">
+        <div class="titulo-principal-header">
+            <h1>MÉTODOS Y TÉCNICAS DE ESTUDIO</h1>
+            <p>¡Tu aventura hacia el éxito comienza aquí!</p>
+        </div>
+    </header>
+
+    <nav class="mapa-parque">
+        <div style="display:flex; align-items:center; justify-content:center; gap:8px;">
+            <button class="nav-toggle" aria-controls="main-menu" aria-expanded="false" aria-label="Abrir menú">
+                <i class="fas fa-bars" aria-hidden="true"></i>
+            </button>
+        </div>
+        <ul id="main-menu" class="drawer">
+            <li ><a href="index.html"><span class="nav-icono"><i class="fas fa-home"></i></span> Inicio</a></li>
+            <li><a href="metodos.html"><span class="nav-icono"><i class="fas fa-magic"></i></span> Métodos</a></li>
+            <li class="activo"><a href="tecnicas.html"><span class="nav-icono"><i class="fas fa-cogs"></i></span> Técnicas</a></li>
+            <li ><a href="ia.html"><span class="nav-icono"><i class="fas fa-robot"></i></span> EstudIA</a></li>
+        </ul>
+        <div class="nav-backdrop" tabindex="-1" aria-hidden="true"></div>
+    </nav>
+
+    <main class="atracciones">
+        
+        <section class="tecnica-individual" id="inicio">
+            <h2><i class="fas fa-route"></i> Tu Ruta Hacia el Éxito</h2>
+
+                </div>
+                <div class="tecnica-visual-columna">
+                    <img src="https://i.postimg.cc/ZntSB2dT/imagen-2025-10-29-235702082.png" alt="Mapa conceptual de Métodos y Técnicas de Estudio" class="tecnica-imagen">
+                </div>
+            </div>
+            
+        </section>
+
+        <section class="tecnica-individual" id="subrayado">
+            <h2><i class="fas fa-highlighter"></i> 1. Subrayado y Codificación de Colores</h2>
+            <div class="tarjeta-tecnica-contenedor">
+                <div class="tecnica-info-columna">
+                    <div class="caja-info caja-concepto">
+                        <h3>IDEA CLAVE</h3>
+                        <p>Utiliza colores y símbolos para clasificar la información según su importancia (Tesis, Argumento, Ejemplo). Esto hace la revisión más rápida y eficiente al crear un mapa visual de la jerarquía de los temas.</p>
+                    </div>
+                    <div class="caja-info caja-pasos">
+                        <h3>PASOS PARA APLICARLO</h3>
+                        <ul>
+                            <li>Lectura Inicial: No marques nada en esta primera lectura. Concéntrate en la comprensión global.</li>
+                            <li>Lectura Detallada: Subraya ideas principales con el Color A (ej: Rojo).</li>
+                            <li>Repaso Rápido: Marca ideas secundarias o definiciones con el Color B (ej: Azul o Verde).</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="tecnica-visual-columna">
+                    <div class="caja-info caja-audiovisual">
+                        <h3>CONTENIDO AUDIOVISUAL</h3>
+                        <div class="video-container">
+                            <div class="video-item">
+                                <iframe  src="https://www.youtube.com/embed/NWVw51l-JTc?si=uF8Hst-XIPdGuzGs" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                            </div>
+                            <div class="video-item">
+                                <iframe  src="https://www.youtube.com/embed/hg7KM-Ps7sA?si=LFOHVm3zEKIeE6Rj" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="herramientas-online">
+                <h3>Herramientas Digitales para Subrayado:</h3>
+                <div class="herramientas-iconos">
+                    <a href="https://www.diigo.com" target="_blank" class="herramienta-link" title="Diigo" aria-label="Diigo">
+                        <img class="herramienta-icono" src="https://www.google.com/s2/favicons?domain=diigo.com&sz=64" alt="Diigo" />
+                    </a>
+                    <a href="https://web.hypothes.is" target="_blank" class="herramienta-link" title="Hypothesis" aria-label="Hypothesis">
+                        <img class="herramienta-icono" src="https://www.google.com/s2/favicons?domain=hypothes.is&sz=64" alt="Hypothesis" />
+                    </a>
+                    <a href="https://smallpdf.com/es" target="_blank" class="herramienta-link" title="Smallpdf" aria-label="Smallpdf">
+                        <img class="herramienta-icono" src="https://www.google.com/s2/favicons?domain=smallpdf.com&sz=64" alt="Smallpdf" />
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section class="tecnica-individual" id="resumenes">
+            <h2><i class="fas fa-compress-alt"></i> 2. Técnica de Resúmenes y Esquemas</h2>
+            <div class="tarjeta-tecnica-contenedor">
+                <div class="tecnica-info-columna">
+                    <div class="caja-info caja-concepto">
+                        <h3>IDEA CLAVE</h3>
+                        <p>La capacidad de condensar información a sus elementos esenciales (Resumen) u organizarla jerárquicamente (Esquema/Mapa Mental) es vital para la comprensión profunda y la retención a largo plazo.</p>
+                    </div>
+                    <div class="caja-info caja-pasos">
+                        <h3>PASOS PARA CREARLOS</h3>
+                        <ul>
+                            <li>Lectura Analítica: Subraya o anota las ideas principales (ver Técnica 1).</li>
+                            <li>Redacción/Dibujo: Redacta el resumen con tus propias palabras o dibuja la estructura del esquema/mapa mental.</li>
+                            <li>Verificación: Compara tu resumen o esquema con el texto original para asegurar que no se perdió información clave.</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="tecnica-visual-columna">
+                    <div class="caja-info caja-audiovisual">
+                        <h3>CONTENIDO AUDIOVISUAL</h3>
+                        <div class="video-container">
+                            <div class="video-item">
+                                <iframe  src="https://www.youtube.com/embed/szBz0XCT7AU?si=Q_vvBwHRjkJ1UIce" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                            </div>
+                            <div class="video-item">
+                                <iframe  src="https://www.youtube.com/embed/rQi5KEr4SfI?si=sHrmyGbX8S6NPLrS" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="herramientas-online">
+                <h3>Plataformas de Esquemas y Mapas:</h3>
+                <div class="herramientas-iconos">
+                    <a href="https://miro.com/es/" target="_blank" class="herramienta-link" title="Miro" aria-label="Miro">
+                        <img class="herramienta-icono" src="https://www.google.com/s2/favicons?domain=miro.com&sz=64" alt="Miro" />
+                    </a>
+                    <a href="https://www.lucidchart.com/pages/es/landing" target="_blank" class="herramienta-link" title="Lucidchart" aria-label="Lucidchart">
+                        <img class="herramienta-icono" src="https://www.google.com/s2/favicons?domain=lucidchart.com&sz=64" alt="Lucidchart" />
+                    </a>
+                    <a href="https://coggle.it" target="_blank" class="herramienta-link" title="Coggle" aria-label="Coggle">
+                        <img class="herramienta-icono" src="https://www.google.com/s2/favicons?domain=coggle.it&sz=64" alt="Coggle" />
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section class="tecnica-individual" id="flashcards">
+            <h2><i class="fas fa-calendar-alt"></i> 3. Repetición Espaciada (Flashcards)</h2>
+            <div class="tarjeta-tecnica-contenedor">
+                <div class="tecnica-info-columna">
+                    <div class="caja-info caja-concepto">
+                        <h3>IDEA CLAVE</h3>
+                        <p>Las flashcards son la herramienta perfecta para la Repetición Espaciada, una técnica probada que fuerza al cerebro a recordar información justo antes de olvidarla. Esto mueve la información a la memoria a largo plazo.</p>
+                    </div>
+                    <div class="caja-info caja-pasos">
+                        <h3>PASOS PARA EL SISTEMA</h3>
+                        <ul>
+                            <li>Pregunta Corta: Escribe un concepto o pregunta clave en el frente de la tarjeta.</li>
+                            <li>Respuesta Completa: Escribe la respuesta detallada o la definición atrás.</li>
+                            <li>Sistema de Revisión: Usa una aplicación que aumente el tiempo de espera para las tarjetas que recuerdas fácilmente y te muestre más seguido las difíciles.</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="tecnica-visual-columna">
+                    <div class="caja-info caja-audiovisual">
+                        <h3>CONTENIDO AUDIOVISUAL</h3>
+                        <div class="video-container">
+                            <div class="video-item">
+                                <iframe  src="https://www.youtube.com/embed/fNadypCpExU?si=glEjvhzzp-0_hg6A" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                            </div>
+                            <div class="video-item">
+                                <iframe  src="https://www.youtube.com/embed/TJIVwdqZ4To?si=fylIYYq9e9MJjCyf" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="herramientas-online">
+                <h3>Plataformas de Flashcards (Repetición Espaciada):</h3>
+                <div class="herramientas-iconos">
+                    <a href="https://apps.ankiweb.net/" target="_blank" class="herramienta-link" title="Anki" aria-label="Anki">
+                        <img class="herramienta-icono" src="https://www.google.com/s2/favicons?domain=ankiweb.net&sz=64" alt="Anki" />
+                    </a>
+                    <a href="https://quizlet.com/latest" target="_blank" class="herramienta-link" title="Quizlet" aria-label="Quizlet">
+                        <img class="herramienta-icono" src="https://www.google.com/s2/favicons?domain=quizlet.com&sz=64" alt="Quizlet" />
+                    </a>
+                    <a href="https://www.brainscape.com/" target="_blank" class="herramienta-link" title="Brainscape" aria-label="Brainscape">
+                        <img class="herramienta-icono" src="https://www.google.com/s2/favicons?domain=brainscape.com&sz=64" alt="Brainscape" />
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section class="tecnica-individual" id="sq3r">
+            <h2><i class="fas fa-book-reader"></i> 4. Técnica de Lectura Crítica (Método SQ3R)</h2>
+            <div class="tarjeta-tecnica-contenedor">
+                <div class="tecnica-info-columna">
+                    <div class="caja-info caja-concepto">
+                        <h3>IDEA CLAVE</h3>
+                        <p>SQ3R (Survey, Question, Read, Recite, Review) es un método estructurado para la lectura de textos académicos que asegura la comprensión profunda y la retención, yendo más allá de la lectura superficial.</p>
+                    </div>
+                    <div class="caja-info caja-pasos">
+                        <h3>LOS 5 PASOS (SQ3R)</h3>
+                        <ul>
+                            <li>Survey (Explora): Mira títulos, subtítulos, imágenes, gráficos y el resumen.</li>
+                            <li>Question (Pregunta): Convierte cada título y subtítulo en una pregunta.</li>
+                            <li>Read (Leer): Lee activamente para responder las preguntas que formulaste.</li>
+                            <li>Recite (Recita): Responde las preguntas de memoria o en voz alta, sin mirar el texto.</li>
+                            <li>Review (Repasa): Mira tus notas, preguntas y respuestas. Repite si es necesario.</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="tecnica-visual-columna">
+                    <div class="caja-info caja-audiovisual">
+                        <h3>CONTENIDO AUDIOVISUAL</h3>
+                        <div class="video-container">
+                            <div class="video-item">
+                               <iframe  src="https://www.youtube.com/embed/a1T4yDsOnHk?si=3giQHXrzADaHUadU" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                            </div>
+                            <div class="video-item">
+                                <iframe  src="https://www.youtube.com/embed/mJzOLghzUwA?si=dSGzxwQyXShdZT-N" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="herramientas-online">
+                <h3>Organizadores de Notas (SQ3R):</h3>
+                <div class="herramientas-iconos">
+                    <a href="https://www.notion.so/" target="_blank" class="herramienta-link" title="Notion" aria-label="Notion">
+                        <img class="herramienta-icono" src="https://www.google.com/s2/favicons?domain=notion.so&sz=64" alt="Notion" />
+                    </a>
+                    <a href="https://evernote.com/intl/es" target="_blank" class="herramienta-link" title="Evernote" aria-label="Evernote">
+                        <img class="herramienta-icono" src="https://www.google.com/s2/favicons?domain=evernote.com&sz=64" alt="Evernote" />
+                    </a>
+                    <a href="https://www.microsoft.com/es-es/microsoft-365/onenote/digital-note-taking-app" target="_blank" class="herramienta-link" title="OneNote" aria-label="OneNote">
+                        <img class="herramienta-icono" src="https://www.google.com/s2/favicons?domain=microsoft.com&sz=64" alt="Microsoft / OneNote" />
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section class="tecnica-individual" id="autoevaluacion">
+            <h2><i class="fas fa-check-double"></i> 5. Técnica de Autoevaluaciones</h2>
+            <div class="tarjeta-tecnica-contenedor">
+                <div class="tecnica-info-columna">
+                    <div class="caja-info caja-concepto">
+                        <h3>IDEA CLAVE</h3>
+                        <p>La práctica de la recuperación de información, también conocida como "efecto testing", es la estrategia de estudio más efectiva. Evaluarte simula el entorno de examen y revela tus puntos débiles con precisión.</p>
+                    </div>
+                    <div class="caja-info caja-pasos">
+                        <h3>PASOS PARA AUTOEVALUARTE</h3>
+                        <ul>
+                            <li>Creación: Genera preguntas de práctica basadas en tus resúmenes y apuntes.</li>
+                            <li>Simulación: Responde el "examen" sin ayuda de notas, simulando las condiciones reales.</li>
+                            <li>Revisión Enfocada: Califica las respuestas y revisa solo los errores. Esto ahorra tiempo y enfoca el repaso donde realmente lo necesitas.</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="tecnica-visual-columna">
+                    <div class="caja-info caja-audiovisual">
+                        <h3>CONTENIDO AUDIOVISUAL</h3>
+                        <div class="video-container">
+                            <div class="video-item">
+                                <iframe  src="https://www.youtube.com/embed/ZbEZhT2pmo0?si=Cks1qASJuJ95UiTM" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                            </div>
+                            <div class="video-item">
+                               <iframe  src="https://www.youtube.com/embed/eLnQtPuFXMA?si=gaqCeBrtoPlOSzXn" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="herramientas-online">
+                <h3>Plataformas de Quiz y Evaluación:</h3>
+                <div class="herramientas-iconos">
+                    <a href="https://quizizz.com/" target="_blank" class="herramienta-link" title="Quizizz" aria-label="Quizizz">
+                        <img class="herramienta-icono" src="https://www.google.com/s2/favicons?domain=quizizz.com&sz=64" alt="Quizizz" />
+                    </a>
+                    <a href="https://kahoot.com/es/home/" target="_blank" class="herramienta-link" title="Kahoot" aria-label="Kahoot">
+                        <img class="herramienta-icono" src="https://www.google.com/s2/favicons?domain=kahoot.com&sz=64" alt="Kahoot" />
+                    </a>
+                    <a href="https://socrative.com/" target="_blank" class="herramienta-link" title="Socrative" aria-label="Socrative">
+                        <img class="herramienta-icono" src="https://www.google.com/s2/favicons?domain=socrative.com&sz=64" alt="Socrative" />
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section class="tecnica-individual" id="multimedia">
+            <h2><i class="fas fa-video"></i> 6. Recursos Multimedia (Visual y Auditivo)</h2>
+            <div class="tarjeta-tecnica-contenedor">
+                <div class="tecnica-info-columna">
+                    <div class="caja-info caja-concepto">
+                        <h3>IDEA CLAVE</h3>
+                        <p>Utilizar videos, podcasts, gráficos e imágenes complementa el material de texto. Al activar múltiples vías sensoriales (visual y auditiva), se refuerza la memoria y se mejora la comprensión de conceptos abstractos.</p>
+                    </div>
+                    <div class="caja-info caja-pasos">
+                        <h3>PASOS PARA INTEGRAR MULTIMEDIA</h3>
+                        <ul>
+                            <li>Identificar: Reconoce los conceptos más difíciles o abstractos en tus apuntes.</li>
+                            <li>Búsqueda: Busca un video o podcast de apoyo que explique el concepto.</li>
+                            <li>Integración: Toma notas del recurso multimedia e inclúyelas como un punto clave en tus resúmenes.</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="tecnica-visual-columna">
+                    <div class="caja-info caja-audiovisual">
+                        <h3>CONTENIDO AUDIOVISUAL</h3>
+                        <div class="video-container">
+                            <div class="video-item">
+                                <iframe  src="https://www.youtube.com/embed/A4KnrbHVyIA?si=88WJ9begHO1cL_EV" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                            </div>
+                            <div class="video-item">
+                                <iframe  src="https://www.youtube.com/embed/BfLp33A4W60?si=mf7YpoQ513IG9aT3" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="herramientas-online">
+                <h3>Plataformas Multimedia y de Creación:</h3>
+                <div class="herramientas-iconos">
+                    <a href="https://edpuzzle.com/" target="_blank" class="herramienta-link" title="Edpuzzle" aria-label="Edpuzzle">
+                        <img class="herramienta-icono" src="https://www.google.com/s2/favicons?domain=edpuzzle.com&sz=64" alt="Edpuzzle" />
+                    </a>
+                    <a href="https://www.audacityteam.org/" target="_blank" class="herramienta-link" title="Audacity" aria-label="Audacity">
+                        <img class="herramienta-icono" src="https://www.google.com/s2/favicons?domain=audacityteam.org&sz=64" alt="Audacity" />
+                    </a>
+                    <a href="https://www.loom.com/" target="_blank" class="herramienta-link" title="Loom" aria-label="Loom">
+                        <img class="herramienta-icono" src="https://www.google.com/s2/favicons?domain=loom.com&sz=64" alt="Loom" />
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section class="tecnica-individual" id="pomodoro">
+            <h2><i class="fas fa-clock"></i> 7. Técnica Pomodoro</h2>
+            <div class="tarjeta-tecnica-contenedor">
+                <div class="tecnica-info-columna">
+                    <div class="caja-info caja-concepto">
+                        <h3>IDEA CLAVE</h3>
+                        <p>Este método divide el tiempo de estudio en intervalos fijos: 25 minutos de concentración intensa (un "Pomodoro") seguidos de 5 minutos de descanso. Después de 4 Pomodoros, se toma un descanso largo (15-30 minutos).</p>
+                    </div>
+                    <div class="caja-info caja-pasos">
+                        <h3>PASOS ESENCIALES</h3>
+                        <ul>
+                            <li>Planifica: Elige una tarea y pon el temporizador en 25 minutos.</li>
+                            <li>Concentra: Trabaja sin distracciones hasta que suene la alarma.</li>
+                            <li>Descansa: Toma un descanso de 5 minutos (levántate, estírate, hidrátate).</li>
+                            <li>Repite: Después de cuatro ciclos, toma un descanso largo de 15-30 minutos.</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="tecnica-visual-columna">
+                    <div class="caja-info caja-audiovisual">
+                        <h3>CONTENIDO AUDIOVISUAL</h3>
+                        <div class="video-container">
+                            <div class="video-item">
+                                <iframe  src="https://www.youtube.com/embed/3D0-l2O5k8Y?si=lGRFb8e68-EQ_KXy" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                            </div>
+                            <div class="video-item">
+                                <iframe  src="https://www.youtube.com/embed/Q2I96FgZUHA?si=BQ-Vt2HS-7a25c2L" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="herramientas-online">
+                <h3>Herramientas para la Técnica Pomodoro:</h3>
+                <div class="herramientas-iconos">
+                    <a href="https://pomodorotimer.online" target="_blank" class="herramienta-link" title="Pomodoro Timer Online" aria-label="Pomodoro Timer Online">
+                        <img class="herramienta-icono" src="https://www.google.com/s2/favicons?domain=pomodorotimer.online&sz=64" alt="Pomodoro Timer Online" />
+                    </a>
+                    <a href="https://pomofocus.io" target="_blank" class="herramienta-link" title="Pomofocus" aria-label="Pomofocus">
+                        <img class="herramienta-icono" src="https://www.google.com/s2/favicons?domain=pomofocus.io&sz=64" alt="Pomofocus" />
+                    </a>
+                    <a href="https://www.jibble.io/pomodoro-timer" target="_blank" class="herramienta-link" title="Jibble Pomodoro" aria-label="Jibble Pomodoro">
+                        <img class="herramienta-icono" src="https://www.google.com/s2/favicons?domain=jibble.io&sz=64" alt="Jibble Pomodoro" />
+                    </a>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer id="contacto" class="salida-parque">
+        <p>&copy; 2025 El Parque Intelectual. ¡Vuelve pronto!</p>
+
+    </footer>
+
+        <script>
+            (function(){
+                const nav = document.querySelector('.mapa-parque');
+                if(!nav) return;
+                const toggle = nav.querySelector('.nav-toggle');
+                const menu = nav.querySelector('#main-menu');
+                const backdrop = nav.querySelector('.nav-backdrop');
+
+                function setOpen(open){
+                    nav.classList.toggle('open', open);
+                    if(toggle) toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+                    if(backdrop) backdrop.setAttribute('aria-hidden', open ? 'false' : 'true');
+                }
+
+                toggle && toggle.addEventListener('click', ()=>{
+                    const isOpen = nav.classList.contains('open');
+                    setOpen(!isOpen);
+                    if(!isOpen){ const first = menu.querySelector('a'); first && first.focus(); }
+                });
+
+                backdrop && backdrop.addEventListener('click', ()=> setOpen(false));
+                document.addEventListener('click', (e)=>{ if(!nav.classList.contains('open')) return; if(!nav.contains(e.target)) setOpen(false); });
+                document.addEventListener('keydown', (e)=>{ if(e.key === 'Escape') setOpen(false); });
+                menu && menu.addEventListener('click', (e)=>{ const target = e.target.closest('a'); if(!target) return; if(window.innerWidth <= 768) setOpen(false); });
+            })();
+        </script>
+
+</body>
+</html>

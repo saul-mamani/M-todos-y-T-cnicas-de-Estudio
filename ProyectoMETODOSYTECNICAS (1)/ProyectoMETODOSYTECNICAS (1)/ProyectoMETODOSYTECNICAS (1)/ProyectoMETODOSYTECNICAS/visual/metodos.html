@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Métodos de Estudio - El Parque Intelectual</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"> 
+    
+    <style>
+        /* ----------------------------------------------------- */
+        /* 0. Definición de Variables (Paleta de Colores Armonizada) */
+        /* ----------------------------------------------------- */
+        :root {
+            /* Colores Base del Parque */
+            --color-orange: #FF7043; /* Acentos, Bordes de Tarjetas */
+            --color-green: #4CAF50; /* Fondo de Nav */
+            --color-blue-dark: #0288D1; /* Títulos, Bordes */
+            --color-yellow: #FFC107; /* Sombras, Acentos */
+            --color-footer-blue: #1e70c4; /* Footer */
+            
+            --color-text-dark: #333;
+            --color-text-light: #fff;
+            --color-accent-yellow-base: #fce899;
+            --color-accent-yellow-active: #ffd640;
+            --color-green-shadow: #1e4d1b;
+
+            /* Colores Específicos para las Cajas de MÉTODOS */
+            --color-caja-concepto: #E8F5E9; /* Verde claro (Ideas Clave) */
+            --color-caja-pasos: #FFF3E0; /* Crema/Naranja muy claro (Procedimiento) */
+            --color-caja-header: #B3E5FC; /* Azul claro para encabezados de tarjeta */
+            --color-caja-herramientas: #E3F2FD; /* Azul muy claro (Digital/Audiovisual) */
+            
+            /* Sombras de "parque" para un efecto más lúdico */
+            --sombra-suave: 5px 5px 0px var(--color-yellow), 8px 8px 0px rgba(0, 0, 0, 0.1);
+            --sombra-activa: 8px 8px 0px var(--color-yellow), 12px 12px 0px rgba(0, 0, 0, 0.15);
+        }
+
+        /* ----------------------------------------------------- */
+        /* 1. Estilos Globales y Solución Sticky Footer */
+        /* ----------------------------------------------------- */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            /* Solución Sticky Footer */
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh; /* Asegura que el body ocupe al menos el 100% del viewport */
+            
+            /* Fondo de la página - CUBRE TODO */
+            background-image: url('https://i.postimg.cc/Xvr494Dj/imagen-2025-10-29-141751187.png'); /* Fondo de parque */
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-position: center center;
+            background-attachment: fixed; /* Mantiene el fondo fijo al hacer scroll */
+            
+            font-family: 'Inter', 'Comic Sans MS', 'Arial', sans-serif; 
+            color: var(--color-text-dark);
+            line-height: 1.6;
+        }
+
+        /* Contenedor principal del contenido para centrarlo y darle un fondo */
+        .contenido-metodos {
+            flex-grow: 1; /* Permite que este elemento ocupe el espacio restante */
+            padding: 40px 20px; /* Más padding para los bordes */
+            max-width: 1200px;
+            margin: 40px auto;
+            background-color: rgba(255, 255, 255, 0.9); /* Fondo blanco semitransparente */
+            border-radius: 25px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        a {
+            text-decoration: none;
+            color: var(--color-blue-dark);
+            transition: color 0.3s;
+        }
+
+        a:hover {
+            color: var(--color-orange);
+        }
+
+        /* Estilos de Énfasis (Armonizados con Técnicas) */
+        strong, .enfasis-profesional {
+            color: var(--color-orange); /* Naranja para énfasis fuerte */
+            font-weight: 900;
+        }
+        em {
+            color: var(--color-blue-dark); /* Azul para énfasis secundario */
+            font-style: normal;
+            font-weight: bold;
+        }
+        
+        h1, h2 {
+            text-shadow: 2px 2px 0px rgba(255, 255, 255, 0.7), 3px 3px 0px var(--color-blue-dark); 
+        }
+
+        /* Título de sección central */
+        .seccion-titulo {
+            font-size: 2.5em;
+            font-weight: 900;
+            text-align: center;
+            color: var(--color-green);
+            padding: 20px;
+            margin-bottom: 40px;
+            background-color: var(--color-accent-yellow-base); /* Color de fondo */
+            border-radius: 15px;
+            border: 4px dashed var(--color-yellow);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+            text-shadow: 2px 2px 0px rgba(255, 255, 255, 0.7), 3px 3px 0px var(--color-orange);
+        }
+
+
+        /* ----------------------------------------------------- */
+        /* 2. Estilos del Encabezado (Banner) */
+        /* ----------------------------------------------------- */
+        .entrada-parque {
+            background-image: url('https://i.postimg.cc/mgBr1P9z/imagen-2025-10-29-144242725.png'); /* CORREGIDA: Imagen de Técnicas/Métodos */
+            background-size: cover;
+            background-position: center center;
+            padding: 80px 20px;
+            text-align: center;
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.4);
+            border-bottom: 5px solid var(--color-yellow); 
+            position: relative;
+        }
+
+        .titulo-principal-header {
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .titulo-principal-header h1 {
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+            font-size: 4.5em;
+            color: var(--color-yellow);
+            text-shadow: 
+                -3px -3px 0px var(--color-blue-dark), 
+                3px 3px 0px var(--color-blue-dark),
+                6px 6px 0px rgba(0, 0, 0, 0.4);
+            margin-bottom: 10px;
+            line-height: 1.1;
+        }
+
+        .titulo-principal-header p {
+            font-family: 'Arial', sans-serif;
+            font-size: 1.6em;
+            color: white;
+            text-shadow: 2px 2px 0px var(--color-orange), -1px -1px 0px #000;
+            margin-top: 10px;
+        }
+
+        /* ----------------------------------------------------- */
+        /* 3. Estilos de Navegación (Barra Verde con Botones) */
+        /* ----------------------------------------------------- */
+        .mapa-parque {
+            background-color: var(--color-green); 
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+            padding: 10px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .mapa-parque ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* Botón hamburguesa: oculto por defecto, mostrado en mobile */
+        .nav-toggle { display: none; }
+
+        .mapa-parque li {
+            margin: 0 8px;
+        }
+
+        .mapa-parque a {
+            display: flex; 
+            align-items: center;
+            justify-content: center;
+            padding: 10px 20px;
+            color: var(--color-text-dark);
+            text-decoration: none;
+            font-weight: 700;
+            border-radius: 50px; 
+            border: 2px solid var(--color-blue-dark);
+            background-color: var(--color-accent-yellow-base); 
+            transition: all 0.3s ease;
+            box-shadow: 0 3px var(--color-green-shadow); 
+        }
+        
+        .mapa-parque a .nav-icono {
+            margin-right: 8px;
+            font-size: 1.1em;
+        }
+        
+        .mapa-parque a:hover, .mapa-parque li.activo a {
+            background-color: var(--color-accent-yellow-active); 
+            border-color: var(--color-blue-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 5px var(--color-green-shadow);
+        }
+
+        /* ----------------------------------------------------- */
+        /* 4. Estilos de CONTENIDO PRINCIPAL: MÉTODOS (Tarjetas) */
+        /* ----------------------------------------------------- */
+        .metodo-card {
+            background-color: transparent; /* Fondo transparente para usar el ::after */
+            padding: 30px; /* Más padding interno */
+            border-radius: 20px;
+            margin-bottom: 60px;
+            position: relative;
+            border: 4px dashed var(--color-orange); /* Borde punteado divertido */
+            box-shadow: var(--sombra-suave);
+            transition: box-shadow 0.3s, transform 0.3s;
+            overflow: hidden; /* Para que el ::after no se desborde */
+        }
+        
+        /* Efecto de fondo de parque/diversión para las tarjetas */
+        .metodo-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: linear-gradient(45deg, #B3E5FC 25%, transparent 25%), 
+                                linear-gradient(-45deg, #B3E5FC 25%, transparent 25%),
+                                linear-gradient(45deg, transparent 75%, #B3E5FC 75%),
+                                linear-gradient(-45deg, transparent 75%, #B3E5FC 75%);
+            background-size: 40px 40px;
+            opacity: 0.1; /* Sutil patrón de fondo */
+            z-index: 0;
+            background-color: white; /* Asegura que el fondo principal sea blanco debajo del patrón */
+        }
+
+        .metodo-card:hover {
+            box-shadow: var(--sombra-activa);
+            transform: translateY(-5px);
+        }
+
+        .metodo-header {
+            font-size: 2.4em; /* Más grande */
+            font-weight: 700;
+            color: var(--color-blue-dark); /* Color de título */
+            background-color: var(--color-caja-header);
+            padding: 20px; /* Más padding */
+            border-radius: 15px 15px 0 0;
+            border-bottom: 5px double var(--color-yellow); /* Doble línea amarilla */
+            margin: -30px -30px 30px -30px; /* Extiende el header al borde de la tarjeta */
+            text-align: center;
+            text-shadow: 2px 2px 0px rgba(255, 255, 255, 0.8), 3px 3px 0px rgba(0, 0, 0, 0.1);
+            position: relative; /* Para z-index sobre ::after */
+            z-index: 1;
+        }
+        
+        .metodo-header i {
+            color: var(--color-yellow); /* Icono en amarillo */
+            margin-left: 15px; /* Más espacio */
+            font-size: 1.2em;
+        }
+
+        /* Contenedor Flex para la info lateral e imagen */
+        .metodo-info-side {
+            display: flex;
+            flex-wrap: wrap; 
+            gap: 30px; /* Más espacio entre columnas */
+            margin-bottom: 30px;
+            position: relative; /* Para z-index sobre ::after */
+            z-index: 1;
+        }
+
+        .metodo-imagen,
+        .concepto-box,
+        .pasos-box {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .metodo-imagen {
+            order: 1; /* Coloca la imagen arriba en móvil */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            border-radius: 15px; /* Bordes más redondeados */
+            border: 3px solid var(--color-orange); /* Borde naranja */
+            box-shadow: 0 6px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .metodo-imagen img {
+            width: 100%;
+            height: auto;
+            display: block;
+            min-height: 250px; /* Altura mínima para que las imágenes sean más grandes */
+            object-fit: cover;
+            border-radius: 12px; /* Redondea un poco la imagen dentro del contenedor */
+        }
+
+        /* Estilos de Cajas de Contenido (Concepto/Pasos) */
+        .concepto-box, .pasos-box {
+            padding: 25px; /* Más padding */
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            position: relative; /* Para z-index sobre ::after */
+            z-index: 1;
+        }
+
+        .concepto-box {
+            background-color: var(--color-caja-concepto);
+            border: 3px dashed var(--color-green); /* Borde punteado */
+            order: 2;
+        }
+
+        .pasos-box {
+            background-color: var(--color-caja-pasos);
+            border: 3px dashed var(--color-orange); /* Borde punteado */
+            order: 3;
+        }
+        
+        .concepto-box h3, .pasos-box h3 {
+            font-size: 1.6em; /* Más grande */
+            margin-bottom: 15px;
+            color: var(--color-blue-dark); 
+            border-bottom: 2px solid var(--color-yellow); /* Línea sólida */
+            padding-bottom: 5px;
+            text-shadow: 1px 1px 0px rgba(255, 255, 255, 0.5);
+        }
+        
+        .pasos-box ol {
+            padding-left: 25px; /* Más padding */
+            margin-top: 10px;
+        }
+
+        .pasos-box li {
+            margin-bottom: 12px; /* Más espacio entre items */
+            font-weight: 600;
+        }
+
+        /* Contenido Audiovisual */
+        .metodo-audiovisual {
+            background-color: var(--color-caja-herramientas); /* Color armonizado */
+            padding: 25px; /* Más padding */
+            border-radius: 15px;
+            border: 3px dashed var(--color-blue-dark); /* Borde punteado */
+            margin-top: 20px;
+            position: relative; /* Para z-index sobre ::after */
+            z-index: 1;
+            box-shadow: 0 6px 10px rgba(0, 0, 0, 0.15);
+        }
+
+        .metodo-audiovisual-title {
+            font-size: 1.5em; /* Más grande */
+            font-weight: 700;
+            color: var(--color-blue-dark);
+            margin-bottom: 15px;
+            text-align: center;
+            border-bottom: 2px dashed var(--color-orange); /* Borde punteado naranja */
+            padding-bottom: 5px;
+            text-shadow: 1px 1px 0px rgba(255, 255, 255, 0.5);
+        }
+
+        .video-wrapper {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+        }
+
+        .video-wrapper iframe {
+            width: 100%;
+            max-width: 48%; /* Ajustado para dejar un pequeño gap */
+            height: 280px; /* Más altura */
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+            border: 2px solid var(--color-green); /* Borde a los videos */
+        }
+
+        /* Redirección a EstudIA */
+        .redireccion-estudia {
+            background-color: var(--color-accent-yellow-base);
+            padding: 40px; /* Más padding */
+            border-radius: 20px; /* Más redondeado */
+            margin: 60px auto; /* Más margen arriba y abajo */
+            text-align: center;
+            border: 5px double var(--color-orange);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+            position: relative;
+            z-index: 1;
+        }
+
+        .redireccion-estudia h2 {
+            color: var(--color-blue-dark);
+            font-size: 2.5em; /* Más grande */
+            margin-bottom: 15px;
+        }
+
+        .redireccion-estudia p {
+            font-size: 1.2em; /* Más grande */
+            margin-bottom: 30px; /* Más espacio */
+        }
+
+        .redireccion-estudia .btn {
+            display: inline-flex;
+            align-items: center;
+            padding: 15px 35px; /* Más grande */
+            background-color: var(--color-orange);
+            color: white;
+            border-radius: 50px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 5px 0 var(--color-green-shadow);
+            transition: all 0.3s ease;
+        }
+
+        .redireccion-estudia .btn:hover {
+            background-color: #e55934;
+            transform: translateY(-2px);
+            box-shadow: 0 7px 0 var(--color-green-shadow);
+        }
+        
+        .redireccion-estudia .btn i {
+            margin-right: 12px; /* Más espacio */
+            color: white;
+            font-size: 1.1em;
+        }
+
+        /* ----------------------------------------------------- */
+        /* 5. Estilos de Pie de Página (Salida del Parque) */
+        /* ----------------------------------------------------- */
+        .salida-parque {
+            width: 100%; 
+            box-sizing: border-box; 
+            padding: 40px 0; 
+            background-color: var(--color-footer-blue); 
+            color: white; 
+            text-align: center;
+            font-size: 1.2em;
+            font-weight: normal; 
+            font-style: normal;
+            margin-top: 0;
+            border-top: 5px solid var(--color-orange);
+        }
+        
+        .salida-parque p {
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+        }
+
+        /* ----------------------------------------------------- */
+        /* 6. Media Queries (Responsividad) */
+        /* ----------------------------------------------------- */
+        @media (max-width: 768px) {
+            .entrada-parque h1 {
+                font-size: 2.5em;
+            }
+            /* Mobile nav: show hamburger and compact drawer */
+            .nav-toggle {
+                display: inline-flex;
+                position: absolute;
+                left: 12px;
+                top: 8px;
+                background: var(--color-yellow);
+                color: var(--color-blue-dark);
+                border: none;
+                width: 44px;
+                height: 44px;
+                border-radius: 10px;
+                align-items: center;
+                justify-content: center;
+                cursor: pointer;
+                margin: 0;
+                font-size: 1.05rem;
+                box-shadow: 0 8px 20px rgba(0,0,0,0.32);
+                z-index: 1200;
+            }
+            .mapa-parque ul { display: none; }
+            .mapa-parque .drawer {
+                display: block;
+                position: absolute;
+                top: calc(100% + 8px);
+                left: 12px;
+                width: min(92%, 360px);
+                max-width: 360px;
+                background: transparent;
+                border: none;
+                box-shadow: none;
+                border-radius: 12px;
+                z-index: 1110;
+                padding: 8px 0;
+                transform: translateY(-8px);
+                opacity: 0;
+                transition: transform 220ms cubic-bezier(.2,.9,.2,1), opacity 180ms ease;
+                overflow: hidden;
+            }
+            .mapa-parque.open .drawer { transform: translateY(0); opacity: 1; }
+            .nav-backdrop { display: none; }
+            .mapa-parque ul {
+                flex-direction: column;
+                align-items: center;
+            }
+            .mapa-parque li {
+                margin: 5px 0;
+            }
+            
+            .metodo-imagen {
+                order: -1; /* Mueve la imagen arriba de la info en móvil */
+                min-height: 180px;
+            }
+
+            .metodo-info-side {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .video-wrapper iframe {
+                max-width: 100%;
+                height: 200px;
+            }
+
+            .metodo-header {
+                font-size: 1.8em;
+            }
+
+            .redireccion-estudia h2 {
+                font-size: 1.8em;
+            }
+            
+            .redireccion-estudia .btn {
+                padding: 10px 20px;
+                font-size: 0.9em;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="entrada-parque">
+        <div class="titulo-principal-header">
+            <h1>MÉTODOS DE ESTUDIO</h1>
+            <p>¡Elige tu ruta para un aprendizaje profundo!</p>
+        </div>
+    </header>
+
+    <nav class="mapa-parque">
+        <div style="display:flex; align-items:center; justify-content:center; gap:8px;">
+            <button class="nav-toggle" aria-controls="main-menu" aria-expanded="false" aria-label="Abrir menú">
+                <i class="fas fa-bars" aria-hidden="true"></i>
+            </button>
+        </div>
+        <ul id="main-menu" class="drawer">
+            <li><a href="index.html"><span class="nav-icono"><i class="fas fa-home"></i></span> Inicio</a></li>
+            <li class="activo"><a href="metodos.html"><span class="nav-icono"><i class="fas fa-magic"></i></span> Métodos</a></li>
+            <li><a href="tecnicas.html"><span class="nav-icono"><i class="fas fa-cogs"></i></span> Técnicas</a></li>
+            <li><a href="ia.html"><span class="nav-icono"><i class="fas fa-robot"></i></span> EstudIA</a></li>
+        </ul>
+        <div class="nav-backdrop" tabindex="-1" aria-hidden="true"></div>
+    </nav>
+
+    <main class="contenido-metodos">
+        
+        <div class="seccion-titulo">Descubre los Pilares del Aprendizaje</div>
+
+        <div class="metodo-card">
+            <div class="metodo-header">
+                Método ROBINSON (SQ3R) <i class="fas fa-book-reader"></i>
+            </div>
+
+            <div class="metodo-imagen">
+                <img src="https://i.postimg.cc/hGzfRF89/imagen-2025-10-29-233921153.png" alt="Ilustración de una persona leyendo y tomando notas">
+            </div>
+
+            <div class="metodo-info-side">
+                <div class="concepto-box">
+                    <h3>Concepto</h3>
+                    <p>Creado por Francis Pleasant Robinson, es un método de <strong>lectura y comprensión</strong> diseñado para mejorar la retención de información. Su nombre es un acrónimo de los cinco pasos principales que lo componen.</p>
+                </div>
+                <div class="pasos-box">
+                    <h3>PASOS para aplicar</h3>
+                    <ol>
+                        <li><strong>Survey (Explorar):</strong> Revisa encabezados, resúmenes y títulos.</li>
+                        <li><strong>Question (Preguntar):</strong> Convierte los títulos en preguntas.</li>
+                        <li><strong>Read (Leer):</strong> Lee el material buscando respuestas a tus preguntas.</li>
+                        <li><strong>Recite (Recitar):</strong> Responde las preguntas en voz alta o escribe notas clave.</li>
+                        <li><strong>Review (Repasar):</strong> Vuelve a examinar las notas y el material poco después.</li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="metodo-audiovisual">
+                <div class="metodo-audiovisual-title">Contenido Audiovisual Recomendado</div>
+                <div class="video-wrapper">
+<iframe  src="https://www.youtube.com/embed/j-gZaQASFxw?si=vCz8OhzzakXjFkRv" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                    </iframe>
+                    <iframe  src="https://www.youtube.com/embed/AQsh1so959o?si=1I_DP6w3xKwtfxGN" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                </div>
+            </div>
+        </div>
+
+        <div class="metodo-card">
+            <div class="metodo-header">
+                Método de las Notas Cornell <i class="fas fa-feather-alt"></i>
+            </div>
+
+            <div class="metodo-imagen">
+                <img src="https://i.postimg.cc/FRxv2G6L/imagen-2025-10-29-234103857.png" alt="Ilustración del sistema de toma de notas Cornell">
+            </div>
+
+            <div class="metodo-info-side">
+                <div class="concepto-box">
+                    <h3>Concepto</h3>
+                    <p>Un sistema estructurado para tomar y revisar notas. Divide la página en secciones: <strong>Cola de Notas</strong> (principal), <strong>Columna de Indicios</strong> (palabras clave) y <strong>Resumen</strong> (al final). Ideal para la <strong>revisión activa</strong>.</p>
+                </div>
+                <div class="pasos-box">
+                    <h3>PASOS para aplicar</h3>
+                    <ol>
+                        <li><strong>Registrar:</strong> Anota los puntos principales en la Cola de Notas.</li>
+                        <li><strong>Reducir:</strong> Resume tus notas con palabras clave y preguntas en la Columna de Indicios.</li>
+                        <li><strong>Recitar:</strong> Cubre las notas y usa los indicios para recordar la información.</li>
+                        <li><strong>Reflexionar:</strong> Piensa en la aplicación del material.</li>
+                        <li><strong>Revisar:</strong> Repasa las notas brevemente cada semana.</li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="metodo-audiovisual">
+                <div class="metodo-audiovisual-title">Contenido Audiovisual Recomendado</div>
+                <div class="video-wrapper">
+<iframe  src="https://www.youtube.com/embed/14gUxzr4g4U?si=9Dz9ki9x_c7a-GZt" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+<iframe  src="https://www.youtube.com/embed/-H-EYUGxqWw?si=AiozyYQrMthRZY4B" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                </div>
+            </div>
+        </div>
+        
+        <div class="metodo-card">
+            <div class="metodo-header">
+                Método Leitner (Sistema de Repetición Espaciada) <i class="fas fa-box-open"></i>
+            </div>
+
+            <div class="metodo-imagen">
+                <img src="https://i.postimg.cc/Xq8wBMzY/imagen-2025-10-29-234909604.png" alt="Ilustración de cajas para flashcards">
+            </div>
+
+            <div class="metodo-info-side">
+                <div class="concepto-box">
+                    <h3>Concepto</h3>
+                    <p>Un sistema de gestión de <strong>tarjetas de memoria (flashcards)</strong> que aplica el principio de la <strong>Repetición Espaciada</strong>. Las tarjetas se mueven a cajas de repaso menos frecuentes a medida que se dominan, enfocando el estudio en lo que más cuesta recordar.</p>
+                </div>
+                <div class="pasos-box">
+                    <h3>PASOS para aplicar</h3>
+                    <ol>
+                        <li><strong>Caja 1:</strong> Coloca todas las tarjetas. Repasa diariamente.</li>
+                        <li><strong>Acertar:</strong> Si aciertas la tarjeta, muévela a la Caja 2.</li>
+                        <li><strong>Fallar:</strong> Si fallas, regresa la tarjeta a la Caja 1.</li>
+                        <li><strong>Cajas Sucesivas:</strong> La Caja 2 se repasa cada 2 días, la Caja 3 cada 4 días, y así sucesivamente (intervalos crecientes).</li>
+                        <li><strong>Objetivo:</strong> Mover todas las tarjetas a la última caja (dominio).</li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="metodo-audiovisual">
+                <div class="metodo-audiovisual-title">Contenido Audiovisual Recomendado</div>
+                <div class="video-wrapper">
+ <iframe  src="https://www.youtube.com/embed/oYqz9PRZr2k?si=RH7Y8iRsrXYOebQ1" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                    </iframe>
+ <iframe  src="https://www.youtube.com/embed/gkMcl-EMa-I?si=iFdg33Kd-VbfrWLv" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                    </iframe>
+                </div>
+            </div>
+        </div>
+        
+        <div class="metodo-card">
+            <div class="metodo-header">
+                Método Feynman <i class="fas fa-chalkboard-teacher"></i>
+            </div>
+
+            <div class="metodo-imagen">
+                <img src="https://i.postimg.cc/sf6xxDnh/imagen-2025-10-29-235212812.png" alt="Ilustración de un profesor explicando un concepto complejo">
+            </div>
+
+            <div class="metodo-info-side">
+                <div class="concepto-box">
+                    <h3>Concepto</h3>
+                    <p>Llamado así por el físico Richard Feynman, este método se basa en la idea de que la mejor prueba de si has entendido algo es si puedes <strong>explicarlo con claridad y sencillez a otra persona</strong>, incluso a un niño, sin usar jerga compleja.</p>
+                </div>
+                <div class="pasos-box">
+                    <h3>PASOS para aplicar</h3>
+                    <ol>
+                        <li><strong>Elegir:</strong> Identifica el concepto que quieres entender.</li>
+                        <li><strong>Explicar:</strong> Escribe o explica el concepto a una persona (imaginaria) sin usar terminología compleja.</li>
+                        <li><strong>Identificar fallos:</strong> Revisa tu explicación. Si tropiezas o usas términos complejos, es una laguna de conocimiento.</li>
+                        <li><strong>Simplificar:</strong> Vuelve al material de estudio, rellena las lagunas y simplifica aún más la explicación.</li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="metodo-audiovisual">
+                <div class="metodo-audiovisual-title">Contenido Audiovisual Recomendado</div>
+                <div class="video-wrapper">
+ <iframe  src="https://www.youtube.com/embed/inZe9kW5djI?si=WpVt2mjj8O9H2hH-" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                    </iframe>
+<iframe width="560" height="315" src="https://www.youtube.com/embed/5JsTaboFGig?si=5oPJdnnzHWQESOK9" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                    </iframe>
+                </div>
+            </div>
+        </div>
+
+        <div class="metodo-card">
+            <div class="metodo-header">
+                Método de Loci (Palacio de la Memoria) <i class="fas fa-brain"></i>
+            </div>
+
+            <div class="metodo-imagen">
+                <img src="https://i.postimg.cc/52MVNhMG/imagen-2025-10-29-235419567.png" alt="Ilustración de un palacio mental con objetos">
+            </div>
+
+            <div class="metodo-info-side">
+                <div class="concepto-box">
+                    <h3>Concepto</h3>
+                    <p>Una técnica de memoria (mnemotécnica) que asocia elementos que quieres recordar con <strong>lugares específicos a lo largo de una ruta familiar</strong> (tu casa, tu camino al trabajo, etc.). Es uno de los métodos de memorización más antiguos conocidos.</p>
+                </div>
+                <div class="pasos-box">
+                    <h3>PASOS para aplicar</h3>
+                    <ol>
+                        <li><strong>Establece la ruta:</strong> Elige un lugar que conozcas muy bien (el "palacio").</li>
+                        <li><strong>Define los Loci:</strong> Identifica puntos específicos y ordenados en esa ruta (Loci = lugares).</li>
+                        <li><strong>Asocia:</strong> Crea una imagen mental vívida y a menudo ridícula que asocia cada elemento a memorizar con un Loci.</li>
+                        <li><strong>Recupera:</strong> Para recordar la lista, "camina" mentalmente por tu ruta y recoge los objetos en cada Loci.</li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="metodo-audiovisual">
+                <div class="metodo-audiovisual-title">Contenido Audiovisual Recomendado</div>
+                <div class="video-wrapper">
+<iframe  src="https://www.youtube.com/embed/X_URHlAJ7aA?si=Fxw9pj_BBA7b31D-" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                    </iframe>
+<iframe  src="https://www.youtube.com/embed/pqapJE1tSw0?si=7leqoHtPJilFDykH" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                    </iframe>
+                </div>
+            </div>
+        </div>
+
+        <div class="redireccion-estudia">
+            <h2><i class="fas fa-robot"></i> ¿Tienes preguntas específicas?</h2>
+            <p>¡Consulta a <strong>EstudIA</strong>, nuestro asistente especializado en métodos y técnicas de estudio! Él puede ayudarte con estrategias personalizadas y aclaraciones al instante.</p>
+            <a href="ia.html" class="btn">
+                <i class="fas fa-brain"></i> Habla con EstudIA ahora
+            </a>
+        </div>
+
+
+    </main>
+
+    <footer id="contacto" class="salida-parque">
+        <p>&copy; 2025 El Parque Intelectual. ¡Aprende con alegría!</p>
+        <div class="iconos-sociales">
+
+        </div>
+    </footer>
+
+        <script>
+            (function(){
+                const nav = document.querySelector('.mapa-parque');
+                if(!nav) return;
+                const toggle = nav.querySelector('.nav-toggle');
+                const menu = nav.querySelector('#main-menu');
+                const backdrop = nav.querySelector('.nav-backdrop');
+
+                function setOpen(open){
+                    nav.classList.toggle('open', open);
+                    if(toggle) toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+                    if(backdrop) backdrop.setAttribute('aria-hidden', open ? 'false' : 'true');
+                }
+
+                toggle && toggle.addEventListener('click', ()=>{
+                    const isOpen = nav.classList.contains('open');
+                    setOpen(!isOpen);
+                    if(!isOpen){ const first = menu.querySelector('a'); first && first.focus(); }
+                });
+
+                backdrop && backdrop.addEventListener('click', ()=> setOpen(false));
+                document.addEventListener('click', (e)=>{ if(!nav.classList.contains('open')) return; if(!nav.contains(e.target)) setOpen(false); });
+                document.addEventListener('keydown', (e)=>{ if(e.key === 'Escape') setOpen(false); });
+                menu && menu.addEventListener('click', (e)=>{ const target = e.target.closest('a'); if(!target) return; if(window.innerWidth <= 768) setOpen(false); });
+            })();
+        </script>
+
+</body>
+</html>
